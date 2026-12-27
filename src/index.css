@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --color-background: #fff;
+  --color-foreground: #192337;
+  --color-popover: #fff;
+  --color-popover-foreground: #27354a;
+  --color-primary: #3267ed;
+  --color-primary-foreground: #fff;
+  --color-secondary: #eef2f7;
+  --color-secondary-foreground: #42516a;
+  --color-muted: #f5f7fb;
+  --color-muted-foreground: #748198;
+  --color-accent: #f0f5ff;
+  --color-accent-foreground: #245cd9;
+  --color-destructive: #d33446;
+  --color-border: #e4e8ef;
+  --color-input: #dfe4ec;
+  --color-ring: #8cb2ff;
+}
+
+@layer base {
+  * { @apply border-border outline-ring; }
+  body { @apply bg-background text-foreground antialiased; }
+  button:enabled, [role="menuitem"], [role="option"] { cursor: pointer; }
+  svg.lucide { stroke-width: 1.8; }
+}
+
+.toolbar-select[data-size="default"] {
+  @apply h-[38px] min-w-32 rounded-lg bg-white text-[#46546a] shadow-none hover:bg-muted;
+}
+
+.project-table :is(th, td) {
+  @apply px-2 whitespace-nowrap;
+}
+.project-table th { @apply h-12 font-medium; }
+.project-table td { @apply h-16 tabular-nums; }
+.project-table :is(th, td):first-child { @apply pl-6; }
+.project-table :is(th, td):last-child { @apply pr-5; }
+.empty-state { min-height: clamp(370px, calc(100dvh - 328px), 620px); padding: 40px 0 56px; }
+[data-slot="dialog-overlay"] { background-color: rgb(23 35 55 / 32%); }
+[data-slot="dialog-content"] :is(input, [data-slot="select-trigger"]) { @apply h-10 rounded-lg; }
